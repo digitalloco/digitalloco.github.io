@@ -22,7 +22,7 @@ export type Group = (typeof GROUPS)[number];
 export const FEATURES = [
   { key: 'ch1', group: 'Replies', short: 'Ch 1', label: 'Address (channel 1)', note: 'Broadcasts its address in channel 1' },
   { key: 'pom', group: 'Replies', short: 'POM', label: 'CV read (POM)', note: 'Answers a CV read on the main in channel 2' },
-  { key: 'xpom', group: 'Replies', short: 'XPOM', label: 'XPOM', note: 'Four CVs in one exchange' },
+  { key: 'xpom', group: 'Replies', short: 'XPOM', label: 'XPOM (extended POM)', note: 'Reads or writes four consecutive CVs in one exchange, with a 24-bit CV address that reaches the indexed CV pages directly' },
   { key: 'dcca', group: 'Replies', short: 'DCC-A', label: 'DCC-A', note: 'Automatic logon per RCN-218' },
   { key: 'search', group: 'Replies', short: 'Search', label: 'Track search', note: 'Answers the on-track search after a power cut' },
   { key: 'speed', group: 'Live values', short: 'Speed', label: 'Speed', note: 'Reports real speed' },

@@ -10,6 +10,11 @@
 #           against, linked from the row's Notes popup.
 # notes:    optional; plain prose on where the values came from and
 #           any doubt about them, shown in the same popup.
+# no_railcom_tbc: optional, default false; true when the bench saw
+#           no RailCom reply of any kind and the maker has not yet
+#           confirmed the decoder has no RailCom. Every feature is
+#           then no, and the row says "no RailCom seen, maker to
+#           confirm".
 #
 # - id: esu-lokpilot-5
 #   maker: ESU
@@ -21,13 +26,28 @@
 #     ...
 - id: esu-lokpilot-5
   maker: ESU
-  model: LokPilot 5
-  source: tbd
+  model: LokPilot 5 (all variants)
+  firmware: "5.x"
+  url: https://www.esu.eu/en/downloads/instruction-manuals/digital-decoders/
+  notes: >-
+    Read against ESU's LokPilot 5 family manual, 8th edition, January
+    2023, which covers firmware from 5.3.128 (the current firmware is
+    5.14.183). The RailCom chapter says the decoder broadcasts its
+    address, answers CV reads on the main, and "can transmit status
+    information such as motor load, current draw of the motor,
+    temperature etc.", without saying which of these the firmware
+    actually sends, so those are TBD. CV28 has bits for channel 1,
+    channel 2 and RailComPlus (bit 7); the manual does not mention
+    DCC-A, XPOM or the on-track search. A third-party test page
+    (rtb4dcc.de) reports a LokPilot 5 answering XPOM and sending
+    speed; we have not checked that ourselves. Not yet on our bench.
+  source: maker
   features:
-    ch1: tbd
-    pom: tbd
+    ch1: yes
+    pom: yes
     xpom: tbd
     dcca: tbd
+    search: tbd
     speed: tbd
     load: tbd
     temp: tbd
@@ -35,8 +55,266 @@
     fuel: tbd
     stats: tbd
     dir: tbd
-    search: tbd
     hicur: tbd
+- id: lenz-standard-plus-v2
+  maker: Lenz
+  model: Standard+ V2 (10231-02)
+  firmware: "77"
+  url: https://www.lenz-elektronik.de/media/be/06/d9/1734004977/b_10231-02.pdf
+  notes: >-
+    Read against Lenz's Standard+ V2 manual, 5th edition, November
+    2020, which gives the version number in CV7 as 77. Its RailCom
+    section says that besides the locomotive address "other data
+    (e.g. speed, CV content)" is sent, and CV28 bit 0 releases
+    channel 1 for the address broadcast and bit 1 channel 2 "for data
+    and command acknowledge". Nothing else is listed, so the other
+    columns are TBD. The Silver+ and Gold+ manual (7th edition,
+    October 2020) has the same CV28 table and no RailCom chapter.
+    Not yet on our bench.
+  source: maker
+  features:
+    ch1: yes
+    pom: yes
+    xpom: tbd
+    dcca: tbd
+    search: tbd
+    speed: yes
+    load: tbd
+    temp: tbd
+    volts: tbd
+    fuel: tbd
+    stats: tbd
+    dir: tbd
+    hicur: tbd
+- id: doehler-haass-dh05c
+  maker: Doehler & Haass
+  model: DH05C (also DH10C, DH16A)
+  firmware: "3.15"
+  url: https://doehler-haass.de/cms/pages/produkte/fahrzeugdecoder/dh05c.php
+  notes: >-
+    Read against the English DH05C/DH10C/DH16A manual, valid from
+    firmware 3.15, linked from the product page. The feature list
+    gives "locomotive address feedback in DCC mode, RailCom, reading
+    CV values using POM, speed feedback, QoS feedback of the track
+    signal quality", and Supplement 7 explains the speed report in
+    km/h, calibrated through CV135 and CV136. CV28 has channel 1,
+    channel 2 and "dynamic channel utilization". The manual does not
+    mention DCC-A, direction state, temperature or voltage. Not yet
+    on our bench.
+  source: maker
+  features:
+    ch1: yes
+    pom: yes
+    xpom: tbd
+    dcca: tbd
+    search: tbd
+    speed: yes
+    load: tbd
+    temp: tbd
+    volts: tbd
+    fuel: tbd
+    stats: yes
+    dir: tbd
+    hicur: tbd
+- id: zimo-mx-small
+  maker: ZIMO
+  model: MX small decoders (MX600 to MX638)
+  firmware: "40.x"
+  url: https://www.zimo.at/web2010/documents/MX-small-decoders_EN.pdf
+  notes: >-
+    Read against ZIMO's MX small decoder manual, latest version 19
+    August 2024, whose edition list runs to software version 40. The
+    RailCom chapter says these decoders send their address, CV
+    content on demand, and "actual speed in kph, load and decoder
+    temperature"; CV158 bit 2 selects the standard speed report
+    (ID 7) over ZIMO's older one. CV28 bit 6, high-current RailCom,
+    is marked "MX699 series only", so it is absent here. The manual
+    does not mention DCC-A or the on-track search; ZIMO's newer MS
+    and MN decoders have those. The MX line is still sold but is
+    being replaced by MN. Not yet on our bench.
+  source: maker
+  features:
+    ch1: yes
+    pom: yes
+    xpom: tbd
+    dcca: tbd
+    search: tbd
+    speed: yes
+    load: yes
+    temp: yes
+    volts: tbd
+    fuel: tbd
+    stats: tbd
+    dir: tbd
+    hicur: no
+- id: tams-ld-g-43
+  maker: Tams
+  model: LD-G-43
+  firmware: "manual 1.2 (06/2024)"
+  url: https://tams-online.de/Produkte/Lokdecoder
+  notes: >-
+    Read against the German LD-G-43 manual, version 1.2, June 2024.
+    It states the decoder is a RailCom transmitter meeting RCN-217
+    for mobile decoders, supports automatic logon under RCN-218
+    (DCC-A, CV28 bit 7, on by default with CV28 = 131), and lists
+    exactly one dynamic value it can send: the reception statistic,
+    enabled by CV10. Because the manual names that as the only
+    dynamic report, speed, load, temperature, voltage and fuel are
+    marked absent. XPOM, direction state and the on-track search are
+    not mentioned. Not yet on our bench.
+  source: maker
+  features:
+    ch1: yes
+    pom: yes
+    xpom: tbd
+    dcca: yes
+    search: tbd
+    speed: no
+    load: no
+    temp: no
+    volts: no
+    fuel: no
+    stats: yes
+    dir: tbd
+    hicur: tbd
+- id: train-o-matic-lokommander-ii
+  maker: Train-O-Matic
+  model: Lokommander II (Next18)
+  firmware: "5.10.306"
+  url: https://www.tillig.com/dateien/Produkte/TTModellbahnen/Digital/Komponenten/66039_tOm_Lokommander_II_Next18_ECU_de_en_v_0.5.07_2022_06_10.pdf
+  notes: >-
+    Read against the Lokommander II Next18 manual, document version
+    0.5.07, June 2022, for firmware 5.10.306, hosted by Tillig. Its
+    RailCom chapter describes channel 1 carrying the address and
+    channel 2 carrying POM read and write results, with CV28 bits 0
+    and 1 enabling them. The chapter's opening says a decoder "can"
+    send speed, temperature and load, but does not say this one
+    does, so those are TBD. DCC-A is not mentioned. Not yet on our
+    bench.
+  source: maker
+  features:
+    ch1: yes
+    pom: yes
+    xpom: tbd
+    dcca: tbd
+    search: tbd
+    speed: tbd
+    load: tbd
+    temp: tbd
+    volts: tbd
+    fuel: tbd
+    stats: tbd
+    dir: tbd
+    hicur: tbd
+- id: uhlenbrock-intellidrive-2
+  maker: Uhlenbrock
+  model: IntelliDrive 2 Next18 (73236)
+  url: https://www.uhlenbrock.de/de_DE/service/download/handbook/de/Bes73236_1.pdf
+  notes: >-
+    Read against the German manual for article 73236, 2nd edition,
+    February 2019. It says the decoder is RailCom and RailCom Plus
+    capable, with CV29 bit 3 enabling RailCom and CV28 bit 7 RailCom
+    Plus (default 131), and describes CV index pages for RailCom
+    read-back. No dynamic values and no DCC-A are mentioned. Not yet
+    on our bench.
+  source: maker
+  features:
+    ch1: yes
+    pom: yes
+    xpom: tbd
+    dcca: tbd
+    search: tbd
+    speed: tbd
+    load: tbd
+    temp: tbd
+    volts: tbd
+    fuel: tbd
+    stats: tbd
+    dir: tbd
+    hicur: tbd
+- id: tcs-non-sound
+  maker: TCS
+  model: Non-sound decoders (T4X, K1D4 and others)
+  firmware: "94"
+  url: https://docs.tcsdcc.com/wiki/Support_-_RailCom%C2%AE
+  notes: >-
+    Read against the RailCom page of TCS's own documentation wiki,
+    which lists the decoder families that support RailCom and says
+    any decoder not listed never has. Channel 1 carries the address
+    (short address only before version 97) and channel 2 the data
+    and acknowledgements; CV28 bit 7, automatic logon per RCN-218 or
+    RailComPlus, is marked "under development" and off by default,
+    so DCC-A is absent for now. Dynamic data such as temperature and
+    fuel is described as "still being explored", so those columns
+    are absent too. Version 94 was the production firmware in March
+    2023. Not yet on our bench.
+  source: maker
+  features:
+    ch1: yes
+    pom: yes
+    xpom: tbd
+    dcca: no
+    search: tbd
+    speed: no
+    load: no
+    temp: no
+    volts: no
+    fuel: no
+    stats: no
+    dir: tbd
+    hicur: tbd
+- id: hornby-hm7000
+  maker: Hornby
+  model: HM7000 (all variants)
+  firmware: "1.3.0"
+  url: https://uk.hornby.com/hm7000/hm-dcc-guides/
+  notes: >-
+    Read against the HM7000 Series Decoders Reference Manual, version
+    1.3.0, November 2023, linked from Hornby's HM|DCC guides page.
+    Its CV29 table marks bit 3, RailCom enable, as "Not supported",
+    and the text says "RAILCOM is not supported in HM7000 decoders"
+    and that the decoders do not support RailCom read-back in POM
+    mode; configuration is read back over Bluetooth instead. Every
+    column is therefore absent on the maker's word.
+  source: maker
+  features:
+    ch1: no
+    pom: no
+    xpom: no
+    dcca: no
+    search: no
+    speed: no
+    load: no
+    temp: no
+    volts: no
+    fuel: no
+    stats: no
+    dir: no
+    hicur: no
+- id: dapol-imperium
+  maker: Dapol
+  model: Imperium (2, 3, 5, 6)
+  url: https://www.dapol.co.uk/products/imperium-3-21-pin-8-function-decoder
+  notes: >-
+    Dapol's product pages for the Imperium 3, 5 and 6 state "RailCom
+    is not supported" and give NMRA and MOROP DCC standards as the
+    compatibility. No manual is linked. Every column is therefore
+    absent on the maker's word.
+  source: maker
+  features:
+    ch1: no
+    pom: no
+    xpom: no
+    dcca: no
+    search: no
+    speed: no
+    load: no
+    temp: no
+    volts: no
+    fuel: no
+    stats: no
+    dir: no
+    hicur: no
 - id: dccconcepts-zen-black
   maker: DCCconcepts
   model: Zen Black (8-pin)
@@ -54,6 +332,38 @@
     which it recommends leaving off, and lists no RailCom features.
     Returned to factory values afterwards.
   source: test
+  no_railcom_tbc: true
+  features:
+    ch1: no
+    pom: no
+    xpom: no
+    dcca: no
+    search: no
+    speed: no
+    load: no
+    temp: no
+    volts: no
+    fuel: no
+    stats: no
+    dir: no
+    hicur: tbd
+- id: digitrax-dn163k4a
+  maker: Digitrax
+  model: DN163K4A (Kato N Glacier Express)
+  url: https://www.digitrax.com/products/mobile-decoders/dn163k4a/
+  notes: >-
+    Bench only, 18 October 2026, the board-replacement decoder fitted
+    to a Kato N scale Glacier Express. Driven on the bench with the
+    command station making a cutout after every packet, the decoder
+    sent nothing in any cutout. Every feature is therefore marked
+    absent, but this awaits the maker's confirmation that the decoder
+    has no RailCom, rather than this one being faulty or needing a
+    setting. The maker's instruction sheet does not mention RailCom;
+    the only feedback it describes is Digitrax's own Transponding,
+    off by default and enabled through CV61, which is a different
+    system and is not heard by a RailCom detector.
+  source: test
+  no_railcom_tbc: true
   features:
     ch1: no
     pom: no

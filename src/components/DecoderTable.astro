@@ -35,6 +35,11 @@ const rows = (await getCollection('decoders')).sort((a, b) => {
 });
 const hasNotes = (row: (typeof rows)[number]) => row.data.notes || row.data.url;
 const groupSpan = (group: string) => FEATURES.filter((f) => f.group === group).length;
+// A vertical rule before the first column of each group, in every
+// row, so the eye can see which feature columns belong to which
+// heading. The Source column closes the last group.
+const groupStart = (i: number) => i === 0 || FEATURES[i].group !== FEATURES[i - 1].group;
+const startClass = (i: number) => (groupStart(i) ? ' group-start' : '');
 ---
 
 {
@@ -45,20 +50,20 @@ const groupSpan = (group: string) => FEATURES.filter((f) => f.group === group).l
           <tr class="groups">
             <th scope="colgroup" class="identity" />
             {GROUPS.map((g) => (
-              <th scope="colgroup" colspan={groupSpan(g)}>
+              <th scope="colgroup" colspan={groupSpan(g)} class="group-start">
                 {g}
               </th>
             ))}
-            <th scope="colgroup" colspan="2" />
+            <th scope="colgroup" colspan="2" class="group-start" />
           </tr>
           <tr>
             <th scope="col" class="identity sticky">Decoder</th>
-            {FEATURES.map((f) => (
-              <th scope="col" class="vertical" title={`${f.label}: ${f.note}`}>
+            {FEATURES.map((f, i) => (
+              <th scope="col" class={`vertical${startClass(i)}`} title={`${f.label}: ${f.note}`}>
                 <span>{f.short}</span>
               </th>
             ))}
-            <th scope="col" class="vertical" title="Where the row's facts come from">
+            <th scope="col" class="vertical group-start" title="Where the row's facts come from">
               <span>Source</span>
             </th>
             <th scope="col">
@@ -75,18 +80,19 @@ const groupSpan = (group: string) => FEATURES.filter((f) => f.group === group).l
                 <small>
                   {row.data.firmware ?? 'firmware TBD'}
                   {untested(row) && <>, untested</>}
+                  {row.data.no_railcom_tbc && <>, no RailCom seen, maker to confirm</>}
                 </small>
               </td>
-              {FEATURES.map((f) => {
+              {FEATURES.map((f, i) => {
                 const state = row.data.features[f.key];
                 return (
-                  <td class={`state ${state}`}>
+                  <td class={`state ${state}${startClass(i)}`}>
                     <span aria-hidden="true">{STATE_SYMBOL[state]}</span>
                     <span class="sr-only">{STATE_TEXT[state]}</span>
                   </td>
                 );
               })}
-              <td class="state source">
+              <td class="state source group-start">
                 <span aria-hidden="true">{SOURCE_SYMBOL[row.data.source]}</span>
                 <span class="sr-only">{SOURCE_TEXT[row.data.source]}</span>
               </td>
@@ -107,6 +113,8 @@ const groupSpan = (group: string) => FEATURES.filter((f) => f.group === group).l
         <span class="state tbd">?</span> not established.
         Source: M maker's documentation, T our bench, B both, ? none yet.
         A greyed row is untested: nothing in it has been checked yet.
+        "No RailCom seen, maker to confirm" marks a decoder that sent nothing on our bench
+        and whose maker has not yet confirmed it has no RailCom.
         Hover a heading for what the column means, or open the list below.
       </p>
       {rows.filter(hasNotes).map((row) => (
@@ -117,6 +125,11 @@ const groupSpan = (group: string) => FEATURES.filter((f) => f.group === group).l
             </strong>
             {row.data.firmware && <>, firmware {row.data.firmware}</>}
           </p>
+          {row.data.no_railcom_tbc && (
+            <p>
+              <em>No RailCom seen on the bench; awaiting the maker's confirmation that the decoder has none.</em>
+            </p>
+          )}
           {row.data.notes && <p>{row.data.notes}</p>}
           {row.data.url && (
             <p>
@@ -142,7 +155,9 @@ const groupSpan = (group: string) => FEATURES.filter((f) => f.group === group).l
     <dt>Decoder</dt>
     <dd>
       Maker and model, with the firmware version the row describes beneath them; a feature can
-      arrive in an update.
+      arrive in an update. "No RailCom seen, maker to confirm" means the decoder sent nothing in
+      any cutout on our bench, so every feature is marked absent, but the maker has not yet
+      confirmed that the decoder has no RailCom rather than this one being faulty.
     </dd>
     {
       FEATURES.map((f) => (
@@ -186,6 +201,10 @@ const groupSpan = (group: string) => FEATURES.filter((f) => f.group === group).l
     font-weight: 600;
     text-align: center;
     vertical-align: bottom;
+  }
+  /* A vertical rule before each column group, header and body. */
+  .decoders .group-start {
+    border-left: 1px solid light-dark(#999, #777);
   }
   .decoders .groups th {
     font-weight: normal;

@@ -69,6 +69,10 @@ const decoders = defineCollection({
     // about them; shown with the link in the row's popup.
     notes: z.string().optional(),
     source: z.enum(SOURCES),
+    // True when the bench saw no RailCom reply at all and the maker
+    // has not yet confirmed that the decoder has no RailCom; the row
+    // is marked absent throughout but flagged as awaiting the maker.
+    no_railcom_tbc: z.boolean().default(false),
     features: z.object(featureShape),
   }),
 });
