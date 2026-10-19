@@ -1,0 +1,13 @@
+---
+// The contact email as a mailto link, with the address written as
+// HTML entities in both the href and the text (see entityEncode in
+// src/lib/site.ts). The whole anchor is emitted as one HTML string,
+// because Astro escapes "&" inside an attribute expression and
+// would turn the entities into literal text.
+import { CONTACT_EMAIL, entityEncode } from '../lib/site';
+
+const encoded = entityEncode(CONTACT_EMAIL);
+const anchor = `<a href="mailto:${encoded}">${encoded}</a>`;
+---
+
+<Fragment set:html={anchor} />

@@ -34,5 +34,4 @@ order they happened. The dates are approximate, because the work
 came before the site.
 
 Source code is on [GitHub](https://github.com/digitalloco).
-Corrections are welcome at
-[phil@digitalloco.com](mailto:phil@digitalloco.com).
+Corrections are welcome; the [About](/about/) page has my email.

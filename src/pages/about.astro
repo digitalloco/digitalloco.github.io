@@ -1,9 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
+import Email from '../components/Email.astro';
 import { Content } from '../content/about.md';
 ---
 
 <Base title="About" description="About digitalloco, a hobby project.">
   <h1>About</h1>
   <Content />
+  <!-- The email lives here, not in about.md: markdown decodes
+       entities, and the address is only written out encoded. -->
+  <h2>Contact</h2>
+  <p>Email <Email />.</p>
 </Base>

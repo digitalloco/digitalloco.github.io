@@ -18,8 +18,7 @@ Model railway electronics is a busman's holiday: firmware, protocols
 and an oscilloscope on the bench, the same tools as the day job, only
 now the customer is a model locomotive.
 
-Email [phil@digitalloco.com](mailto:phil@digitalloco.com). More on
-[LinkedIn](https://www.linkedin.com/in/claridge).
+More on [LinkedIn](https://www.linkedin.com/in/claridge).
 
 ## Source code
 
