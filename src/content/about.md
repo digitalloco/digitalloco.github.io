@@ -22,8 +22,9 @@ More on [LinkedIn](https://www.linkedin.com/in/claridge).
 
 ## Source code
 
-Source code is on GitHub at
-[github.com/digitalloco](https://github.com/digitalloco).
+Source code will appear on GitHub at
+[github.com/digitalloco](https://github.com/digitalloco); there is
+nothing there yet.
 
 ## Licence
 

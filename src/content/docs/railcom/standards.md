@@ -15,6 +15,10 @@ date above. Text in a shaded box marked
 **Commentary** is our opinion; everything else is from the documents
 themselves.
 
+This site is not affiliated with or endorsed by RailCommunity or the
+NMRA. The summaries here are our own reading of their documents; where
+a summary and a published standard differ, the standard is right.
+
 ## The standards bodies
 
 Two organisations publish DCC standards, and RailCom appears in both

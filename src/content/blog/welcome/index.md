@@ -33,5 +33,6 @@ The blog is for the stories behind those pages, roughly in the
 order they happened. The dates are approximate, because the work
 came before the site.
 
-Source code is on [GitHub](https://github.com/digitalloco).
+Source code will appear on [GitHub](https://github.com/digitalloco);
+there is nothing there yet.
 Corrections are welcome; the [About](/about/) page has my email.
