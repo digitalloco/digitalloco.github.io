@@ -26,7 +26,11 @@ const untested = (row: { data: { source: string } }) => row.data.source === 'tbd
 // present, then by name. The page says so.
 const present = (row: { data: { features: Record<string, string> } }) =>
   Object.values(row.data.features).filter((v) => v === 'yes').length;
-const rows = (await getCollection('decoders')).sort((a, b) => {
+// Only decoders tested on our bench and seen to send RailCom are
+// shown; maker-only rows stay in the data.
+const benchTested = (row: { data: { source: string; no_railcom_tbc: boolean } }) =>
+  (row.data.source === 'test' || row.data.source === 'both') && !row.data.no_railcom_tbc;
+const rows = (await getCollection('decoders', benchTested)).sort((a, b) => {
   const byTested = Number(untested(a)) - Number(untested(b));
   if (byTested !== 0) return byTested;
   const byPresent = present(b) - present(a);
@@ -111,10 +115,7 @@ const startClass = (i: number) => (groupStart(i) ? ' group-start' : '');
         <span class="state yes">&#x2713;</span> present
         <span class="state no">&#x2717;</span> absent
         <span class="state tbd">?</span> not established.
-        Source: M maker's documentation, T our bench, B both, ? none yet.
-        A greyed row is untested: nothing in it has been checked yet.
-        "No RailCom seen, maker to confirm" marks a decoder that sent nothing on our bench
-        and whose maker has not yet confirmed it has no RailCom.
+        Source: T our bench, B our bench and the maker's documentation.
         Hover a heading for what the column means, or open the list below.
       </p>
       {rows.filter(hasNotes).map((row) => (
@@ -215,8 +216,11 @@ const startClass = (i: number) => (groupStart(i) ? ' group-start' : '');
   .decoders th.identity {
     text-align: left;
   }
+  /* A long name wraps rather than scrolling the table sideways. */
   .decoders td.identity {
     vertical-align: top;
+    white-space: normal;
+    min-width: 10rem;
   }
   .decoders td.identity small {
     color: light-dark(#555, #aaa);

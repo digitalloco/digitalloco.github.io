@@ -1,5 +1,6 @@
-# The RailCom decoder index, shown on /docs/railcom/decoders/. One
-# entry per decoder model and firmware version. The columns and the
+# The RailCom decoder index. /docs/railcom/decoders/ shows only the
+# rows tested on our bench with RailCom seen; the rest are kept here
+# for later. One entry per decoder model and firmware version. The columns and the
 # allowed values are in src/lib/decoders.ts; the schema in
 # src/content.config.ts. The build fails on a misspelt key or value.
 #
@@ -378,10 +379,39 @@
     stats: no
     dir: no
     hicur: tbd
+- id: esu-lokpilot-5-micro-next18
+  maker: ESU
+  model: LokPilot 5 micro DCC Next18 (59828)
+  firmware: "5.6.143"
+  notes: >-
+    Checked on our bench on 29 and 30 October 2026 with RailCom
+    switched on and the loco stopped, running our conformance
+    scenarios. It sends its address and answers POM and XPOM reads,
+    though some reads drew a reply only when sent as three copies in
+    a row. It did not answer DCC-A logon. Temperature, track voltage,
+    containers, reception statistics and direction are No because
+    no dynamic value came in about 670 cutouts of the run. Speed and load are TBD because the
+    loco was stopped. The on-track search and high current were not
+    tested.
+  source: test
+  features:
+    ch1: yes
+    pom: yes
+    xpom: yes
+    dcca: no
+    speed: tbd
+    load: tbd
+    temp: no
+    volts: no
+    fuel: no
+    stats: no
+    dir: no
+    search: tbd
+    hicur: tbd
 - id: zimo-mn150
   maker: ZIMO
   model: MN150
-  firmware: "5.29"
+  firmware: "5.29 (release)"
   url: https://www.zimo.at/web2010/documents/MS-MN-Decoders_EN.pdf
   notes: >-
     Read against the RailCom chapter and the CV28 and CV99 tables of
