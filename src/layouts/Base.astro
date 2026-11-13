@@ -7,6 +7,8 @@ interface Props {
   // Site-relative path of the social preview image (1200 x 630 PNG).
   ogImage?: string;
   ogType?: 'website' | 'article';
+  // Unlisted pages: ask search engines not to index the page.
+  noindex?: boolean;
 }
 
 const {
@@ -14,6 +16,7 @@ const {
   description = SITE_DESCRIPTION,
   ogImage = '/og/site.png',
   ogType = 'website',
+  noindex = false,
 } = Astro.props;
 const pageTitle = title ? `${title} - ${SITE_TITLE}` : SITE_TITLE;
 const site = Astro.site ?? new URL('https://digitalloco.com');
@@ -28,6 +31,7 @@ const ogImageUrl = new URL(ogImage, site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" href="/rss.xml" title={SITE_TITLE} />

@@ -1,0 +1,15 @@
+---
+// Unlisted page: served at /csb1-railcom-reader/ but linked from
+// nowhere on the site. The text is plain Markdown beside its images.
+import Base from '../layouts/Base.astro';
+import { Content, frontmatter } from '../content/csb1-railcom-reader/page.md';
+---
+
+<Base
+  title={frontmatter.title}
+  noindex
+  description="A proof-of-concept RailCom reader card for the DCC-EX EX-CSB1: two gates, two serial ports, a ring buffer, and bench results."
+>
+  <h1>{frontmatter.title}</h1>
+  <Content />
+</Base>
