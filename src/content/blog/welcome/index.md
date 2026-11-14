@@ -33,6 +33,6 @@ The blog is for the stories behind those pages, roughly in the
 order they happened. The dates are approximate, because the work
 came before the site.
 
-Source code will appear on [GitHub](https://github.com/digitalloco);
-there is nothing there yet.
+The first public code is on [GitHub](https://github.com/digitalloco):
+branches on a fork of DCC-EX CommandStation-EX.
 Corrections are welcome; the [About](/about/) page has my email.
