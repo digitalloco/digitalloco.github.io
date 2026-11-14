@@ -26,8 +26,8 @@ about me on [LinkedIn](https://www.linkedin.com/in/claridge).
 ## Source code
 
 The first public code is on GitHub at
-[github.com/digitalloco](https://github.com/digitalloco): two
-branches on a fork of DCC-EX CommandStation-EX. More will follow.
+[github.com/digitalloco](https://github.com/digitalloco): branches
+on a fork of DCC-EX CommandStation-EX. More will follow.
 
 ## Licence
 

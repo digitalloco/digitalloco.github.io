@@ -9,7 +9,8 @@ locomotive sends. Work in progress.
 RailCom has two ends. The decoder in the locomotive answers in a
 short gap after each DCC packet; a receiver in the command station
 or a track detector hears that answer and works out what it says.
-The projects in progress cover both ends:
+The RailCom projects in progress cover both ends, and one experiment
+sits outside RailCom:
 
 - **A RailCom receiver card for the DCC-EX EX-CSB1**, a bench proof
   of concept that lets the command station hear every RailCom reply
@@ -28,6 +29,11 @@ The projects in progress cover both ends:
   feed to a single section of layout rather than the whole output,
   powered from the track itself and designed for the lowest possible
   component cost.
+- **Experiments in WebSocket web throttles for DCC-EX**: throttle
+  pages that the command station serves itself, driven from any phone
+  or desktop browser with nothing to install. The
+  [first post](/blog/2026/dccex-web-throttle/) describes a proof of
+  concept.
 
 The documentation starts with an
 [introduction to RailCom](/docs/railcom/introduction/), the DCC
@@ -35,5 +41,5 @@ feedback channel, and a guide to the
 [RailCom standards](/docs/railcom/standards/) and which to read.
 
 The first public code is on GitHub at
-[github.com/digitalloco](https://github.com/digitalloco): two
-branches on a fork of DCC-EX CommandStation-EX. More will follow.
+[github.com/digitalloco](https://github.com/digitalloco): branches
+on a fork of DCC-EX CommandStation-EX. More will follow.
