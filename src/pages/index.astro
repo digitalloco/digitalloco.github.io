@@ -3,10 +3,11 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
 import { Content as Intro } from '../content/home.md';
+import { Content as Projects } from '../content/home-projects.md';
 import { getPosts } from '../lib/posts';
 
 const projects = await getCollection('projects');
-const latest = (await getPosts()).slice(0, 5);
+const latest = (await getPosts()).slice(0, 3);
 ---
 
 <Base>
@@ -30,4 +31,8 @@ const latest = (await getPosts()).slice(0, 5);
   <h2>Latest posts</h2>
   <PostList posts={latest} />
   {latest.length > 0 && <p><a href="/blog/">All posts</a></p>}
+
+  <!-- The project list comes after the posts, so new posts are on the
+       first screen; the one-line introduction above says what the site is. -->
+  <Projects />
 </Base>

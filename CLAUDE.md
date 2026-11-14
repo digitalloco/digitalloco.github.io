@@ -29,7 +29,8 @@ on-screen filtering.
 | ---- | ---------- |
 | `astro.config.mjs` | Site config; fixes the URL format |
 | `src/content.config.ts` | Collection schemas: the contract for posts and data |
-| `src/content/home.md` | Home page introduction |
+| `src/content/home.md` | Home page introduction, one short paragraph above the latest posts |
+| `src/content/home-projects.md` | Home page project list, below the latest posts |
 | `src/content/about.md` | About page text, including the licence statement |
 | `src/content/blog/<slug>/index.md` | One post, images beside it |
 | `src/data/projects.yaml` | Repos featured on the home page; empty hides the section |
