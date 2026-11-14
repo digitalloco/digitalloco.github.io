@@ -150,5 +150,26 @@ const ogImageUrl = new URL(ogImage, site).href;
         });
       })();
     </script>
+    {import.meta.env.PROD && (
+      <>
+        <!-- Visit counts: GoatCounter, no cookies. Production builds only,
+             so local previews are not counted. The pixel covers readers
+             without JavaScript. -->
+        <script
+          is:inline
+          data-goatcounter="https://philclaridge.goatcounter.com/count"
+          async
+          src="https://gc.zgo.at/count.js"
+        ></script>
+        <noscript>
+          <img
+            src={`https://philclaridge.goatcounter.com/count?p=${encodeURIComponent(Astro.url.pathname)}`}
+            alt=""
+            width="1"
+            height="1"
+          />
+        </noscript>
+      </>
+    )}
   </body>
 </html>

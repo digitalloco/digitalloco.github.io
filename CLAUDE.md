@@ -167,6 +167,10 @@ material revisions and do not need the review.
   the button stays hidden without JavaScript) and Pagefind search on
   `/search/` (with a `<noscript>` pointer to the archive). Only post
   `<article>`s are indexed (`data-pagefind-body`).
+- **Agreed exception (2026-11-14):** GoatCounter visit counting, one
+  script at the foot of `Base.astro` with a `<noscript>` pixel,
+  production builds only. No cookies. Phil set up the account
+  (philclaridge.goatcounter.com).
 - Code highlighting is Shiki at build time with `light-dark()`
   colours, so it follows the toggle with no script.
 - No new npm package without Phil's agreement. Versions are pinned

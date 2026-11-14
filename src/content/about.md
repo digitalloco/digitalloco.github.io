@@ -35,3 +35,8 @@ Unless a page says otherwise, everything on this site -- text,
 images, data and code -- is copyright Phil Claridge, all rights
 reserved. Some material may be released under a more open licence
 later; where it is, the page concerned says so.
+
+## Visit counts
+
+This site counts visits with [GoatCounter](https://www.goatcounter.com/),
+which sets no cookies.
