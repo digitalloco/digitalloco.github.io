@@ -2,10 +2,11 @@
 title: About
 ---
 
-digitalloco is a personal hobby project by Phil Claridge: hardware
-and firmware for digital model railways, starting with a DCC command
-station and track detectors. It is currently a hobby project, and
-nothing here is for sale.
+digitalloco is Phil Claridge's hobby project: hardware and firmware
+for digital model railways, starting with RailCom -- readers,
+detectors and the software that decodes what a locomotive sends. It
+is currently a hobby only, and nothing here is for sale. It is
+independent of DCC-EX and of the decoder makers named on this site.
 
 ## Who
 
@@ -18,13 +19,14 @@ Model railway electronics is a busman's holiday: firmware, protocols
 and an oscilloscope on the bench, the same tools as the day job, only
 now the customer is a model locomotive.
 
-More on [LinkedIn](https://www.linkedin.com/in/claridge).
+The way to reach me is through
+[LinkedIn](https://www.linkedin.com/in/claridge).
 
 ## Source code
 
-Source code will appear on GitHub at
-[github.com/digitalloco](https://github.com/digitalloco); there is
-nothing there yet.
+The first public code is on GitHub at
+[github.com/digitalloco](https://github.com/digitalloco): two
+branches on a fork of DCC-EX CommandStation-EX. More will follow.
 
 ## Licence
 

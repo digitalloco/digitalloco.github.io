@@ -7,10 +7,10 @@ tags: [site]
 draft: false
 ---
 
-digitalloco is hardware and firmware for digital model railways: a
-DCC command station and track detectors, with RailCom, the channel
-by which a decoder talks back, at the centre. It is currently a
-hobby project; nothing is for sale.
+digitalloco is hardware and firmware for digital model railways,
+starting with RailCom, the channel by which a decoder talks back:
+readers, detectors and the software that decodes what a locomotive
+sends. It is currently a hobby project; nothing is for sale.
 
 The site exists because the useful part of the work so far is not
 code. It is what the standards say, what decoders do when you put
