@@ -19,8 +19,9 @@ Model railway electronics is a busman's holiday: firmware, protocols
 and an oscilloscope on the bench, the same tools as the day job, only
 now the customer is a model locomotive.
 
-The way to reach me is through
-[LinkedIn](https://www.linkedin.com/in/claridge).
+The way to reach me is by email:
+[phil@claridge.co.uk](mailto:phil@claridge.co.uk). There is more
+about me on [LinkedIn](https://www.linkedin.com/in/claridge).
 
 ## Source code
 

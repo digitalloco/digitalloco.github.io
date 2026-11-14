@@ -18,6 +18,15 @@ decoders needs a way to run one without a locomotive round it.
 Every bench capture since has gone through it, and it deserves a
 post.
 
+![The bench from above: the ESU decoder tester at the bottom left
+with its track LEDs lit, a PicoScope at the top with its probes and
+logic leads, and a command station with its display on the
+right](./bench.jpg)
+
+The photo shows the tester at work on the bench: a decoder plugged
+in, the track feed coming from the command station on the right, and
+the PicoScope watching the signal between them.
+
 ## What it is
 
 A small board with a socket for every decoder interface you are
