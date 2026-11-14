@@ -103,6 +103,45 @@ folder; the routes need no change.
 - Standards are named by publisher and number (RCN-217, S-9.3.2),
   and an RCN edition by its cover date.
 
+## Page review before commit
+
+Every new page or post, and every material revision of one, gets a
+whole-page review before it is committed. This is the default and
+needs no request (Phil, 2026-11-14, after a page was committed whose
+disclaimer contradicted its own description of the hardware).
+
+**Scope: published web pages only**, meaning the Markdown under
+`src/content/` that the site renders for readers: the home and
+About pages, blog posts, documentation pages and unlisted pages.
+It does not apply to any other Markdown file: this `CLAUDE.md`,
+the README, notes, or files in other repositories. Small
+corrections to a published page (a typo, a link, a figure) are not
+material revisions and do not need the review.
+
+1. **Intent lines first.** Before drafting, write the claims the
+   page must make, one line each, and agree them with Phil. This
+   matters most for positioning and disclaimer text: what the thing
+   is, what it is not, and what is or is not for sale. The intent
+   lines stay in the conversation, not in the page.
+2. **Whole-page check by a fresh subagent.** The session that wrote
+   the page reads what it meant, not what it wrote, so a subagent
+   that has not seen the drafting reads the page end to end and
+   reports, with line numbers:
+   - contradictions: any two statements on the page that cannot
+     both be true;
+   - repeats: any point made more than once, and which instance to
+     keep;
+   - intent: for each intent line, the sentence that states it, and
+     whether a reader coming to the page cold would take that
+     meaning from it.
+3. **Run the `publication-grade` skill** for the fresh-reader editor
+   pass on the sentences themselves, after the whole-page findings
+   are fixed.
+4. **Report, then fix.** Findings go to Phil as a table with line
+   numbers and suggested wording. On a page that is already
+   committed, nothing is edited until Phil has chosen the rows to
+   apply.
+
 ## Theme and JavaScript
 
 - Our own minimal theme, no third-party theme or CSS framework.
