@@ -538,14 +538,15 @@ any hardware that puts RailCom bytes on a pin.
 ## Companion projects
 
 The card is only the capture end. Decoding and testing are separate
-projects, written from the published standards, and none of the
-three has been released yet:
+projects, written from the published standards. The decoder test
+scenarios were made public on 5 December 2026; the other two have
+not been released yet:
 
 | Project | What it holds |
 | ------- | ------------- |
 | Reference message decoder | A readable RailCom message decoder in a C-like subset of TypeScript, and a C port derived from it |
 | Receiver test vectors | Hand-written cases for RCN-217 and RCN-218, each citing its clause, for checking any RailCom message decoder |
-| Decoder test scenarios | Test vectors for the locomotive end: sequences of DCC commands with the RailCom replies expected, for checking how a locomotive decoder answers |
+| [Decoder test scenarios](https://github.com/digitalloco/decoder-railcom-scenarios) | Test vectors for the locomotive end: sequences of DCC commands with the RailCom replies expected, for checking how a locomotive decoder answers |
 
 The TypeScript decoder is written to be read beside the standard and
 checked clause by clause, and it can run in a web page, which suits a
