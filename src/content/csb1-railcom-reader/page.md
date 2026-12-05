@@ -44,10 +44,10 @@ I wanted a full command station on which I could try the whole of
 RailCom, not just read a locomotive's address. On this bench a bare
 DCC-EX EX-CSB1, with no motor shield stacked on it, turned out to be
 enough, given one small hand-wired card, two optional firmware
-branches and two pull requests offered to DCC-EX: PR 573 corrects
-cutouts that started early or one bit late, and PR 574 allows longer
-packets. Some bench tests also used one further
-bench-only change, described under
+branches and two pull requests to DCC-EX, both since merged into
+its development line: PR 573 corrects cutouts that started early or
+one bit late, and PR 574 allows longer packets. Some bench tests
+also used one further bench-only change, described under
 [How the bench tests were run](#how-the-bench-tests-were-run). With
 this set-up I can see a locomotive's address, the live values it
 reports while it runs, its replies to POM and XPOM reads and writes
@@ -490,15 +490,23 @@ point is the station's own timing. PR 573 does not move it: it
 corrects cutouts that started early or one bit late. The gates and
 the reader do not move the end point either.
 
+All the timing on this page was measured on the 5.9.22 build with
+the two pull requests applied. On 20 November 2026 the DCC-EX
+development line shortened the cutout by 2 µs, in
+[commit 47b1e82](https://github.com/DCC-EX/CommandStation-EX/commit/47b1e82153e368c4e3fcf61083b94271e319140b).
+A current development build should therefore end its cutout about
+2 µs earlier. That has not been measured on this bench.
+
 ## Public resources
 
-Two pull requests to DCC-EX and two public branches on my fork of
-DCC-EX CommandStation-EX are published so far.
+Two pull requests to DCC-EX, both now merged, and two public
+branches on my fork of DCC-EX CommandStation-EX are published so
+far.
 
 | Resource | What it is | State |
 | -------- | ---------- | ----- |
-| [PR 573](https://github.com/DCC-EX/CommandStation-EX/pull/573) | Corrects ESP32 RailCom cutouts that started early or one bit late | Open |
-| [PR 574](https://github.com/DCC-EX/CommandStation-EX/pull/574) | DCC packets up to 15 bytes, for DCC-A and long XPOM commands | Open |
+| [PR 573](https://github.com/DCC-EX/CommandStation-EX/pull/573) | Corrects ESP32 RailCom cutouts that started early or one bit late | Merged into devel, 16 Nov 2026 |
+| [PR 574](https://github.com/DCC-EX/CommandStation-EX/pull/574) | DCC packets up to 15 bytes, for DCC-A and long XPOM commands | Merged into devel, 16 Nov 2026 |
 | [railcom-gates](https://github.com/digitalloco/CommandStation-EX/tree/railcom-gates) | Two gate outputs from the cutout timer, one per channel | Public branch |
 | [railcom-uart-reader](https://github.com/digitalloco/CommandStation-EX/tree/railcom-uart-reader) | Both channels read on two ESP32 serial ports into the ring buffer, with the `<J RC>` commands | Public branch |
 
@@ -506,8 +514,10 @@ PR 573 is needed for a correct RailCom cutout on the CSB1 with or
 without this card, most of all under heavy network traffic, when
 the timing faults it corrects were worst; an [earlier post](/blog/2026/csb1-cutout-devel/)
 shows the cutout on the development firmware. PR 574 is needed only
-for the DCC-A and long XPOM tests, because `<M>` currently stops at
-6 bytes. The two branches are licensed GPL-3.0, like DCC-EX itself.
+for the DCC-A and long XPOM tests, because before it `<M>` stopped
+at 6 bytes. Both are in DCC-EX development releases from 5.9.23
+onwards, and not yet in a production release. The two branches
+are licensed GPL-3.0, like DCC-EX itself.
 Each does nothing unless its build switches are set, and they are
 published for information, not as pull requests. These are the
 switches the bench build used:
