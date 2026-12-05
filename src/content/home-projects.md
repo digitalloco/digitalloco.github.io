@@ -18,13 +18,16 @@ sits outside RailCom:
   and status reports, written in TypeScript and in C.
 - **Test vectors for that message decoder**: recorded and
   constructed RailCom byte sequences, each with the result a correct
-  receiver should produce.
+  receiver should produce. These are not public yet; developers of a
+  RailCom receiver can have them on request, by email to the address
+  on the [About](/about/) page.
 - **Test scenarios for the locomotive end**: test vectors that pair
   DCC packets to send to a locomotive's decoder with the RailCom
   answer the standards require it to give, to check how a decoder in
   the train behaves. These are for decoder developers, not for
   receivers, and they are now public as
-  [decoder-railcom-scenarios](https://github.com/digitalloco/decoder-railcom-scenarios).
+  [decoder-railcom-scenarios](https://github.com/digitalloco/decoder-railcom-scenarios),
+  introduced in a [blog post](/blog/2026/decoder-railcom-scenarios/).
 - **A low-cost local RailCom detector**, a receiver for the track
   feed to a single section of layout rather than the whole output,
   powered from the track itself and designed for the lowest possible
