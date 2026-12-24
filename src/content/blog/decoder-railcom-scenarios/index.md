@@ -6,7 +6,7 @@ description: >-
   run through ZIMO's KLUG USB decoder tool. For people who build or
   test decoders that send RailCom, not detectors that receive it.
 tags: [decoders, railcom, standards]
-draft: false
+draft: true
 ---
 
 This post is only of interest to people who build or test DCC

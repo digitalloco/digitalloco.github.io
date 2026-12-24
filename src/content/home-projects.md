@@ -25,9 +25,8 @@ sits outside RailCom:
   DCC packets to send to a locomotive's decoder with the RailCom
   answer the standards require it to give, to check how a decoder in
   the train behaves. These are for decoder developers, not for
-  receivers, and they are now public as
-  [decoder-railcom-scenarios](https://github.com/digitalloco/decoder-railcom-scenarios),
-  introduced in a [blog post](/blog/2026/decoder-railcom-scenarios/).
+  receivers. The latest version is available
+  [on request](https://github.com/digitalloco/decoder-railcom-scenarios).
 - **A low-cost local RailCom detector**, a receiver for the track
   feed to a single section of layout rather than the whole output,
   powered from the track itself and designed for the lowest possible
